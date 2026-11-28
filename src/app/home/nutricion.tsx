@@ -7,12 +7,14 @@ import { ThemedText } from '@/components/themed-text';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { FileAttachmentButton } from '@/components/ui/file-attachment-button';
 import { GradientHeader } from '@/components/ui/gradient-header';
 import { IconBadge } from '@/components/ui/icon-badge';
 import { Screen } from '@/components/ui/screen';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Brand, Radius, Spacing } from '@/constants/theme';
 import { useClient } from '@/context/client-context';
+import { useFilesAttachments } from '@/context/files-attachment-context';
 import { useMacros } from '@/context/macros-context';
 import { useMeals } from '@/context/meal-context';
 import { useShoppingList } from '@/context/shopping-list-context';
@@ -50,6 +52,10 @@ export default function NutricionScreen() {
     error: mealsError,
     refreshMeals,
   } = useMeals();
+  const {
+    filesAttachment,
+    refreshFilesAttachments,
+  } = useFilesAttachments();
 
   useLoadOnFocus(
     useCallback(() => {
@@ -57,7 +63,14 @@ export default function NutricionScreen() {
       void refreshMeals();
       void refreshShoppingList();
       void refreshSupplements();
-    }, [refreshMacros, refreshMeals, refreshShoppingList, refreshSupplements]),
+      void refreshFilesAttachments();
+    }, [
+      refreshMacros,
+      refreshMeals,
+      refreshShoppingList,
+      refreshSupplements,
+      refreshFilesAttachments,
+    ]),
   );
   const [expandedSlot, setExpandedSlot] = useState<string | null>(null);
   const toggleSlot = useCallback(
@@ -192,6 +205,10 @@ export default function NutricionScreen() {
 
       <View>
         <SectionHeader title="Comidas de hoy" />
+        <FileAttachmentButton
+          url={filesAttachment?.meal}
+          title="Descargar archivo de comidas"
+        />
         {mealsLoading ? (
           <Card>
             <ThemedText type="body" themeColor="textSecondary">
@@ -313,6 +330,10 @@ export default function NutricionScreen() {
 
       <View>
         <SectionHeader title="Lista de la compra" />
+        <FileAttachmentButton
+          url={filesAttachment?.shoppingList}
+          title="Descargar lista de la compra"
+        />
         <Card>
           {shoppingLoading ? (
             <ThemedText type="body" themeColor="textSecondary">

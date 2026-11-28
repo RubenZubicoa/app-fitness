@@ -33,9 +33,7 @@ function asIonicon(value: unknown): IoniconName {
 
 function normalizeIngredients(raw: unknown): string[] | undefined {
   if (!Array.isArray(raw)) return undefined;
-  const list = raw
-    .map((item) => String(item ?? "").trim())
-    .filter(Boolean);
+  const list = raw.map((item) => String(item ?? "").trim()).filter(Boolean);
   return list.length > 0 ? list : undefined;
 }
 

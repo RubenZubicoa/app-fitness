@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, type Href } from 'expo-router';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { WorkoutHistoryCard } from '@/components/training/workout-history-card';
@@ -10,14 +10,17 @@ import { ThemedText } from '@/components/themed-text';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { FileAttachmentButton } from '@/components/ui/file-attachment-button';
 import { GradientHeader } from '@/components/ui/gradient-header';
 import { Screen } from '@/components/ui/screen';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Brand, Spacing } from '@/constants/theme';
 import { useClient } from '@/context/client-context';
+import { useFilesAttachments } from '@/context/files-attachment-context';
 import { useRoutine } from '@/context/routine-context';
 import { useWorkoutHistory } from '@/context/workout-history-context';
 import { getCurrentPhase } from '@/data/program';
+import { useLoadOnFocus } from '@/hooks/use-load-on-focus';
 import { useTheme } from '@/hooks/use-theme';
 import {
   computeAdherenceWeeks,
@@ -30,11 +33,18 @@ export default function EntrenoScreen() {
   const router = useRouter();
   const { client } = useClient();
   const { routine, loading: routineLoading, error: routineError } = useRoutine();
+  const { filesAttachment, refreshFilesAttachments } = useFilesAttachments();
   const {
     workoutHistory,
     loading: historyLoading,
     error: historyError,
   } = useWorkoutHistory();
+
+  useLoadOnFocus(
+    useCallback(() => {
+      void refreshFilesAttachments();
+    }, [refreshFilesAttachments]),
+  );
   const stats = useMemo(() => {
     if (!client) return null;
     const plannedPerWeek = routine.length;
@@ -125,6 +135,10 @@ export default function EntrenoScreen() {
 
       <View>
         <SectionHeader title="Rutina actual" />
+        <FileAttachmentButton
+          url={filesAttachment?.workout}
+          title="Descargar archivo de entrenamiento"
+        />
         {routineLoading ? (
           <Card>
             <ThemedText type="body" themeColor="textSecondary">

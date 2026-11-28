@@ -14,6 +14,7 @@ import { ProgramsProvider } from '@/context/programs-context';
 import { ProgressImagesProvider } from '@/context/progress-images-context';
 import { RoutineProvider } from '@/context/routine-context';
 import { ShoppingListProvider } from '@/context/shopping-list-context';
+import { FilesAttachmentProvider } from '@/context/files-attachment-context';
 import { MealProvider } from '@/context/meal-context';
 import { SocialFeedProvider } from '@/context/social-feed-context';
 import { SupplementsProvider } from '@/context/supplements-context';
@@ -96,6 +97,7 @@ export default function RootLayout() {
                     <ShoppingListProvider>
                       <MacrosProvider>
                         <MealProvider>
+                        <FilesAttachmentProvider>
                         <SupplementsProvider>
                           <VideoLibraryProvider>
                           <RoutineProvider>
@@ -107,6 +109,7 @@ export default function RootLayout() {
                           </RoutineProvider>
                           </VideoLibraryProvider>
                         </SupplementsProvider>
+                        </FilesAttachmentProvider>
                         </MealProvider>
                       </MacrosProvider>
                     </ShoppingListProvider>
