@@ -3,7 +3,6 @@ import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DailyStepsCard } from '@/components/dashboard/daily-steps-card';
-import { PhaseProgress } from '@/components/dashboard/phase-progress';
 import { UpcomingReviewReminder } from '@/components/dashboard/upcoming-review-reminder';
 import { WelcomeOnboardingCard } from '@/components/onboarding/welcome-onboarding-card';
 import { LineChart } from '@/components/charts/line-chart';
@@ -24,7 +23,7 @@ import { useRoutine } from '@/context/routine-context';
 import { useWeights } from '@/context/weights-context';
 import { useWellness } from '@/context/wellness-context';
 import { useWorkoutHistory } from '@/context/workout-history-context';
-import { getCurrentPhase, getDaysLeft, getProgramProgress } from '@/data/program';
+import { getDaysLeft, getProgramProgress } from '@/data/program';
 import { computeWeeklyScore } from '@/data/weekly-score';
 import { useTheme } from '@/hooks/use-theme';
 import { formatChartDate } from '@/types/measurement';
@@ -93,7 +92,6 @@ export default function DashboardScreen() {
         ? 'up'
         : 'down'
       : 'neutral';
-  const phase = getCurrentPhase(client.phase);
   const daysLeft = getDaysLeft(client.endDate);
 
   return (
@@ -101,9 +99,9 @@ export default function DashboardScreen() {
       header={
         <GradientHeader
           showLogo
-          eyebrow={`Fase ${phase.id} · Semana ${client.week} de ${client.totalWeeks}`}
+          eyebrow={`Semana ${client.week} de ${client.totalWeeks}`}
           title={`Hola, ${client.name}`}
-          subtitle={`${phase.name}: vas por delante de tu plan. ¡Sigue así!`}
+          subtitle="Vas por delante de tu plan. ¡Sigue así!"
           rightAccessory={<ThemeToggleButton />}>
           <View style={styles.countdown}>
             <View style={styles.countLeft}>
@@ -130,10 +128,6 @@ export default function DashboardScreen() {
           </View>
         </GradientHeader>
       }>
-      <View style={{ marginTop: -Spacing.five }}>
-        <PhaseProgress currentPhaseId={client.phase} />
-      </View>
-
       <UpcomingReviewReminder />
 
       <WelcomeOnboardingCard />

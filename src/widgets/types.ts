@@ -6,8 +6,6 @@ export type RegenesisProgressProps = {
   stepsProgressPct: number;
   week: number;
   totalWeeks: number;
-  phase: number;
-  phaseName: string;
   daysLeft: number;
   programProgressPct: number;
   workoutsThisWeek: number;
@@ -28,8 +26,6 @@ export const EMPTY_REGENESIS_PROGRESS_PROPS: RegenesisProgressProps = {
   stepsProgressPct: 0,
   week: 1,
   totalWeeks: 13,
-  phase: 1,
-  phaseName: 'Adaptación',
   daysLeft: 90,
   programProgressPct: 0,
   workoutsThisWeek: 0,

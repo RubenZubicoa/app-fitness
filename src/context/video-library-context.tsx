@@ -27,7 +27,7 @@ export function VideoLibraryProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
 
   const refreshVideoLibrary = useCallback(async () => {
-    if (!client?.phase) {
+    if (!client?._id) {
       setVideoLibrary([]);
       setLoading(false);
       return;
@@ -36,7 +36,7 @@ export function VideoLibraryProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchVideoLibrary(client.phase);
+      const data = await fetchVideoLibrary();
       setVideoLibrary(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo cargar la videoteca');
@@ -44,7 +44,7 @@ export function VideoLibraryProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, [client?.phase]);
+  }, [client?._id]);
 
   // Carga bajo demanda al abrir Videoteca.
 

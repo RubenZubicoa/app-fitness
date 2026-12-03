@@ -11,11 +11,9 @@ import { GradientHeader } from '@/components/ui/gradient-header';
 import { IconBadge } from '@/components/ui/icon-badge';
 import { Screen } from '@/components/ui/screen';
 import { SectionHeader } from '@/components/ui/section-header';
-import { PhaseProgress } from '@/components/dashboard/phase-progress';
 import { Brand, Radius, Spacing } from '@/constants/theme';
 import { useClient } from '@/context/client-context';
 import { usePrograms } from '@/context/programs-context';
-import { getCurrentPhase } from '@/data/program';
 import { useTheme } from '@/hooks/use-theme';
 
 const toneColors = {
@@ -76,7 +74,6 @@ export default function MasScreen() {
 
   if (!client) return null;
 
-  const phase = getCurrentPhase(client.phase);
   const programLabel = clientProgram?.name ?? (programsLoading ? 'Cargando programa…' : 'Sin programa');
 
   return (
@@ -97,7 +94,6 @@ export default function MasScreen() {
             {client.plan} · {programLabel}
           </ThemedText>
           <View style={styles.badges}>
-            <Badge label={`Fase ${phase.id} · ${phase.name}`} tone="gold" />
             <Badge label={`Semana ${client.week}/${client.totalWeeks}`} tone="primary" />
           </View>
         </View>
@@ -111,8 +107,6 @@ export default function MasScreen() {
           <Ionicons name="settings-outline" size={20} color={theme.textSecondary} />
         </Pressable>
       </Card>
-
-      <PhaseProgress currentPhaseId={client.phase} />
 
       <View>
         <SectionHeader title="Explorar" />

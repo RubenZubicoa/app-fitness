@@ -1,7 +1,7 @@
 import { isRunningInExpoGo } from 'expo';
 import { Platform } from 'react-native';
 
-import { getCurrentPhase, getDaysLeft, getProgramProgress } from '@/data/program';
+import { getDaysLeft, getProgramProgress } from '@/data/program';
 import type { Client } from '@/types/client';
 import {
   pickDailyStepsForDate,
@@ -64,7 +64,6 @@ export function buildRegenesisProgressProps(
   const steps = Math.max(today?.steps ?? 0, liveSteps ?? 0);
   const stepsProgressPct = goal > 0 ? Math.min(100, (steps / goal) * 100) : 0;
   const programProgress = getProgramProgress(client.startDate, client.endDate);
-  const phase = getCurrentPhase(client.phase);
   const workoutsThisWeek = countWorkoutsInWeek(workoutHistory, client.week, {
     startDate: client.startDate,
     endDate: client.endDate,
@@ -78,8 +77,6 @@ export function buildRegenesisProgressProps(
     stepsProgressPct,
     week: client.week,
     totalWeeks: client.totalWeeks,
-    phase: client.phase,
-    phaseName: phase.name,
     daysLeft: getDaysLeft(client.endDate),
     programProgressPct: programProgress * 100,
     workoutsThisWeek,

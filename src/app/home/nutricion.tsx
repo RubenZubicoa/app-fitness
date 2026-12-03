@@ -19,7 +19,6 @@ import { useMacros } from '@/context/macros-context';
 import { useMeals } from '@/context/meal-context';
 import { useShoppingList } from '@/context/shopping-list-context';
 import { useSupplements } from '@/context/supplements-context';
-import { getCurrentPhase } from '@/data/program';
 import { useLoadOnFocus } from '@/hooks/use-load-on-focus';
 import { useTheme } from '@/hooks/use-theme';
 import type { SupplementElement } from '@/types/supplements';
@@ -82,7 +81,6 @@ export default function NutricionScreen() {
 
   if (!client) return null;
 
-  const phase = getCurrentPhase(client.phase);
   const items = shoppingList?.list ?? [];
   const doneCount = items.filter((i) => i.done).length;
 
@@ -158,9 +156,9 @@ export default function NutricionScreen() {
     <Screen
       header={
         <GradientHeader
-          eyebrow={`Área nutrición · Fase ${phase.id}`}
+          eyebrow="Área nutrición"
           title="Tu planificación"
-          subtitle={`${phase.name}: menú personalizado, lista de la compra y suplementación`}
+          subtitle="Menú personalizado, lista de la compra y suplementación"
           gradient={Brand.gradientNavy}
         />
       }>
@@ -195,7 +193,7 @@ export default function NutricionScreen() {
                   <ThemedText type="body" themeColor="textSecondary">
                     Recomposición corporal
                   </ThemedText>
-                  <Badge label={`Fase ${phase.id} · Semana ${client.week}`} tone="gold" />
+                  <Badge label={`Semana ${client.week}`} tone="gold" />
                 </View>
               </View>
             </>

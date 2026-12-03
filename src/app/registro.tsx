@@ -155,8 +155,6 @@ export default function RegistroScreen() {
         endDate: planDates.endDate,
         week: planDates.week,
         totalWeeks: planDates.totalWeeks,
-        phase: planDates.phase,
-        totalPhases: planDates.totalPhases,
         avatarUri,
       });
       router.replace('/home');
@@ -320,7 +318,7 @@ export default function RegistroScreen() {
 
             <View style={styles.planMeta}>
               <ThemedText type="caption" themeColor="textMuted">
-                Inicio {planDates.startDate} · Fin {planDates.endDate} · Semana 1 · Fase 1
+                Inicio {planDates.startDate} · Fin {planDates.endDate} · Semana 1
               </ThemedText>
             </View>
 

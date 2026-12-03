@@ -49,8 +49,6 @@ export type RegisterClientPayload = {
   endDate: string;
   week: number;
   totalWeeks: number;
-  phase: number;
-  totalPhases: number;
   /** URI local de la foto de perfil (obligatoria). */
   avatarUri: string;
 };
@@ -79,8 +77,6 @@ export async function registerClient(payload: RegisterClientPayload): Promise<Cl
   formData.append('endDate', payload.endDate);
   formData.append('week', String(payload.week));
   formData.append('totalWeeks', String(payload.totalWeeks));
-  formData.append('phase', String(payload.phase));
-  formData.append('totalPhases', String(payload.totalPhases));
 
   await appendAvatarFile(formData, payload.avatarUri, 'avatar.jpg');
 

@@ -1,34 +1,12 @@
-import type { Client } from '@/types/client';
-
 /**
- * Las 3 fases del programa de 12 semanas.
- * El avance de fase lo gestiona el entrenador; aquí solo se refleja el estado actual.
+ * Utilidades del plan del cliente (fechas, semanas y progreso).
+ * Las fases del programa ya no forman parte del modelo de cliente.
  */
-export const programPhases = [
-  {
-    id: 1,
-    name: 'Adaptación',
-    description: 'Hábitos, técnica y base metabólica',
-  },
-  {
-    id: 2,
-    name: 'Progresión',
-    description: 'Intensidad y ajuste del plan',
-  },
-  {
-    id: 3,
-    name: 'Optimización',
-    description: 'Refino final y consolidación',
-  },
-] as const;
-
-export type ProgramPhase = (typeof programPhases)[number];
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 /** Duración del plan al registrarse (días entre startDate y endDate). */
 export const DEFAULT_PLAN_DAYS = 90;
-export const DEFAULT_TOTAL_PHASES = 3;
 
 function toISODateLocal(date: Date): string {
   const y = date.getFullYear();
@@ -39,7 +17,7 @@ function toISODateLocal(date: Date): string {
 
 /**
  * Fechas del plan al registrarse: hoy → +90 días.
- * totalWeeks se deriva del intervalo; week/phase arrancan en 1.
+ * totalWeeks se deriva del intervalo; week arranca en 1.
  */
 export function buildRegistrationPlanDates(
   from: Date = new Date(),
@@ -49,8 +27,6 @@ export function buildRegistrationPlanDates(
   endDate: string;
   totalWeeks: number;
   week: number;
-  phase: number;
-  totalPhases: number;
 } {
   const start = startOfDay(from);
   const end = new Date(start);
@@ -62,8 +38,6 @@ export function buildRegistrationPlanDates(
     endDate,
     totalWeeks: getTotalWeeks(startDate, endDate),
     week: 1,
-    phase: 1,
-    totalPhases: DEFAULT_TOTAL_PHASES,
   };
 }
 
@@ -75,10 +49,6 @@ function startOfDay(date: Date): Date {
   const d = new Date(date);
   d.setHours(0, 0, 0, 0);
   return d;
-}
-
-export function getCurrentPhase(phaseId: number): ProgramPhase {
-  return programPhases.find((p) => p.id === phaseId) ?? programPhases[0];
 }
 
 /** Días restantes hasta la fecha de fin (incluido el día final). */
@@ -152,8 +122,4 @@ export function getCurrentWeek(
   const elapsedDays = Math.max(0, totalSpanDays - daysLeft);
 
   return Math.min(totalWeeks, Math.max(1, Math.floor(elapsedDays / 7) + 1));
-}
-
-export function getPhaseFromClient(client: Pick<Client, 'phase'>): ProgramPhase {
-  return getCurrentPhase(client.phase);
 }

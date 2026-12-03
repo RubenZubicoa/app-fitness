@@ -126,7 +126,7 @@ function RegenesisProgressWidget(
           {formatSteps(props.steps)} pasos · Sem {props.week}
         </Text>
         <Text modifiers={[font({ size: 11 })]}>
-          {props.daysLeft} días · Fase {props.phase}
+          {props.daysLeft} días restantes
         </Text>
       </VStack>
     );
@@ -216,7 +216,7 @@ function RegenesisProgressWidget(
           Tu Método Regenesis
         </Text>
         <Text modifiers={[font({ size: 12 }), foregroundStyle(subtitleColor)]}>
-          Fase {props.phase} · {props.phaseName}
+          Semana {props.week}/{props.totalWeeks}
         </Text>
         <HStack spacing={12} alignment="center">
           <Gauge
@@ -259,7 +259,7 @@ function RegenesisProgressWidget(
             Hola, {props.clientName || 'atleta'}
           </Text>
           <Text modifiers={[font({ size: 11 }), foregroundStyle(subtitleColor)]}>
-            Fase {props.phase} · Semana {props.week}/{props.totalWeeks}
+            Semana {props.week}/{props.totalWeeks}
           </Text>
         </VStack>
         <Spacer />

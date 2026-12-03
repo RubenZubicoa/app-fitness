@@ -11,7 +11,6 @@ import { Screen } from '@/components/ui/screen';
 import { Brand, Spacing } from '@/constants/theme';
 import { useClient } from '@/context/client-context';
 import { useVideoLibrary } from '@/context/video-library-context';
-import { getCurrentPhase } from '@/data/program';
 import { useLoadOnFocus } from '@/hooks/use-load-on-focus';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -40,15 +39,13 @@ export default function VideotecaTabScreen() {
 
   if (!client) return null;
 
-  const phase = getCurrentPhase(client.phase);
-
   return (
     <Screen
       header={
         <GradientHeader
-          eyebrow={`Fase ${phase.id} · ${phase.name}`}
+          eyebrow="Formación"
           title="Videoteca"
-          subtitle="Elige una carpeta para ver vídeos y PDFs de tu fase actual"
+          subtitle="Elige una carpeta para ver vídeos y PDFs"
           gradient={Brand.gradientNavy}
         />
       }>
@@ -68,7 +65,7 @@ export default function VideotecaTabScreen() {
         ) : videoLibrary.length === 0 ? (
           <Card>
             <ThemedText type="body" themeColor="textSecondary">
-              No hay contenido disponible para tu fase actual.
+              No hay contenido disponible.
             </ThemedText>
           </Card>
         ) : (

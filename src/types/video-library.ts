@@ -11,7 +11,6 @@ export type VideoLibraryItem = {
   title: string;
   type: VideoLibraryMediaType;
   length: string;
-  phase: number;
   url: string;
 };
 
@@ -59,7 +58,6 @@ function normalizeVideoLibraryItem(raw: unknown): VideoLibraryItem | null {
     title,
     type: asMediaType(item.type ?? item.mediaType),
     length: String(item.length ?? item.duration ?? ''),
-    phase: Number(item.phase ?? 1),
     url,
   };
 }
@@ -135,8 +133,7 @@ export function normalizeVideoLibrary(raw: unknown): VideoLibraryCategory[] {
   if (Array.isArray(first.items)) {
     return raw
       .map(normalizeVideoLibraryCategory)
-      .filter((cat): cat is VideoLibraryCategory => cat !== null)
-      .filter((cat) => cat.items.length > 0);
+      .filter((cat): cat is VideoLibraryCategory => cat !== null);
   }
 
   type FlatItem = VideoLibraryItem & {
@@ -149,5 +146,5 @@ export function normalizeVideoLibrary(raw: unknown): VideoLibraryCategory[] {
     .map(normalizeFlatVideoLibraryEntry)
     .filter((item): item is FlatItem => item !== null);
 
-  return groupFlatItems(flatItems).filter((cat) => cat.items.length > 0);
+  return groupFlatItems(flatItems);
 }

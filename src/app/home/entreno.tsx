@@ -19,7 +19,6 @@ import { useClient } from '@/context/client-context';
 import { useFilesAttachments } from '@/context/files-attachment-context';
 import { useRoutine } from '@/context/routine-context';
 import { useWorkoutHistory } from '@/context/workout-history-context';
-import { getCurrentPhase } from '@/data/program';
 import { useLoadOnFocus } from '@/hooks/use-load-on-focus';
 import { useTheme } from '@/hooks/use-theme';
 import {
@@ -66,7 +65,6 @@ export default function EntrenoScreen() {
         totalWeeks: client.totalWeeks,
       }),
       workoutWeek: computeWorkoutWeek(workoutHistory, client.week, planRange),
-      phase: getCurrentPhase(client.phase),
     };
   }, [client, routine.length, workoutHistory]);
 
@@ -78,16 +76,15 @@ export default function EntrenoScreen() {
     adherence,
     adherenceWeeks,
     workoutWeek,
-    phase,
   } = stats;
 
   return (
     <Screen
       header={
         <GradientHeader
-          eyebrow={`Área entrenamiento · Fase ${phase.id}`}
+          eyebrow="Área entrenamiento"
           title="Tu rutina"
-          subtitle={`${phase.name}: plan personalizado con seguimiento semanal`}
+          subtitle="Plan personalizado con seguimiento semanal"
           gradient={Brand.gradientNavy}
         />
       }>
@@ -111,7 +108,7 @@ export default function EntrenoScreen() {
           <ThemedText type="small" themeColor="textSecondary">
             entrenos completados
           </ThemedText>
-          <Badge label={`Fase ${phase.id} · Semana ${client.week}`} tone="gold" />
+          <Badge label={`Semana ${client.week}`} tone="gold" />
         </Card>
       </View>
 

@@ -16,8 +16,6 @@ export type Client = {
   endDate: string;
   week: number;
   totalWeeks: number;
-  phase: number;
-  totalPhases: number;
   avatar: string;
 };
 
@@ -40,8 +38,6 @@ export function normalizeClient(raw: Record<string, unknown>): Client {
     endDate,
     week: hasDates ? getCurrentWeek(startDate, endDate) : Number(raw.week ?? 1),
     totalWeeks: hasDates ? getTotalWeeks(startDate, endDate) : Number(raw.totalWeeks ?? 12),
-    phase: Number(raw.phase ?? 1),
-    totalPhases: Number(raw.totalPhases ?? 3),
     avatar: String(raw.avatar ?? ''),
   };
 }
